@@ -19,6 +19,7 @@ V_s has full rank; the matrix is symmetrized if every row is identified.
   - `row_system`: V_s and y_s from every same-axis pair
   - `estimate_hessian`: rank check, least squares per row, symmetrization
 - `test_and_run.py`: checks (cut equals a `max_depth` fit; exact box means give the exact Hessian); output in `results.txt`.
+- `chatgpt_prompt.md`: prompt with the result tables for the theory discussion.
 - `make_nb.py`: rebuilds the notebook from `deep_tree_hessian.py`. `inline_mathjax.py` makes the HTML self-contained.
 
 ## Notebook layout
@@ -35,3 +36,12 @@ V_s has full rank; the matrix is symmetrized if every row is identified.
 9. Conclusions (Tony's), Appendix A (algorithms), Appendix B (earlier 2D pseudocode)
 
 Run: `python test_and_run.py 2000000`
+
+## Dec 3 to-dos: `dec3_nonquadratic_hessian.ipynb` / `.html`
+
+A skeleton for Tony to fill in: text, algorithm boxes and the time/space check (Section 1, with measurements
+from Dec 6) are written; code cells and conclusions are empty. Appendix A and B are copied unchanged from
+the Nov 25 notebook. Rebuild: `python make_dec3_nb.py`, then
+`jupyter nbconvert --to html dec3_nonquadratic_hessian.ipynb` and
+`python inline_mathjax.py tex-svg.js dec3_nonquadratic_hessian.html` (the second argument is new; without it the
+script still works on `deep_tree_hessian.html`).
